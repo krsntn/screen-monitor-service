@@ -1,0 +1,11 @@
+{
+  "region": {
+    "x": 10,
+    "y": 77,
+    "width": 50,
+    "height": 225
+  },
+  "intervalMs": 10000,
+  "cooldownMs": 6000,
+  "webhook": "http://homeassistant.local:8123/api/webhook/teams_alert"
+}
