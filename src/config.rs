@@ -34,3 +34,4 @@ pub fn load_config() -> anyhow::Result<Config> {
 
     Ok(config)
 }
+

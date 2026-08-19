@@ -14,12 +14,8 @@ async fn main() -> anyhow::Result<()> {
     let config = config::load_config()?;
     let mut last_triggered_at: Option<Instant> = None;
 
-    // Get the primary screen
-    let screens = Screen::all()?;
-    let screen = screens.first().ok_or_else(|| anyhow::anyhow!("No screens found"))?;
-
     loop {
-        if let Err(e) = monitor(screen, &config, &mut last_triggered_at).await {
+        if let Err(e) = monitor(&config, &mut last_triggered_at).await {
             logger::error("Monitor error", &e);
         }
 
@@ -28,10 +24,14 @@ async fn main() -> anyhow::Result<()> {
 }
 
 async fn monitor(
-    screen: &Screen,
     config: &config::Config,
     last_triggered_at: &mut Option<Instant>,
 ) -> anyhow::Result<()> {
+    let screens = Screen::all()?;
+    let screen = screens
+        .first()
+        .ok_or_else(|| anyhow::anyhow!("No screens found"))?;
+
     // Capture the specific region
     let image = screen.capture_area(
         config.region.x,

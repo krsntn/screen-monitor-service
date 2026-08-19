@@ -6,6 +6,6 @@
     "height": 225
   },
   "intervalMs": 10000,
-  "cooldownMs": 6000,
-  "webhook": "http://homeassistant.local:8123/api/webhook/teams_alert"
+  "cooldownMs": 15000,
+  "webhook": "http://192.168.68.116:8123/api/webhook/teams_alert"
 }
