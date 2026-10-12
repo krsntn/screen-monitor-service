@@ -12,10 +12,11 @@ async fn main() -> anyhow::Result<()> {
     logger::log("Starting screen monitor service (Rust version)");
 
     let config = config::load_config()?;
+    let secrets = config::load_secrets();
     let mut last_triggered_at: Option<Instant> = None;
 
     loop {
-        if let Err(e) = monitor(&config, &mut last_triggered_at).await {
+        if let Err(e) = monitor(&config, secrets.as_ref(), &mut last_triggered_at).await {
             logger::error("Monitor error", &e);
         }
 
@@ -25,6 +26,7 @@ async fn main() -> anyhow::Result<()> {
 
 async fn monitor(
     config: &config::Config,
+    secrets: Option<&config::Secrets>,
     last_triggered_at: &mut Option<Instant>,
 ) -> anyhow::Result<()> {
     let screens = Screen::all()?;
@@ -47,7 +49,7 @@ async fn monitor(
 
     if detect_badge::has_badge(&image) && cooldown_passed {
         logger::log("Change detected");
-        webhook::trigger_webhook(&config.webhook).await;
+        webhook::trigger_webhook(&config.webhook, secrets).await;
         *last_triggered_at = Some(now);
     }
 
