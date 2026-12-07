@@ -7,5 +7,5 @@
   },
   "intervalMs": 10000,
   "cooldownMs": 15000,
-  "webhook": "http://192.168.68.116:8123/api/webhook/teams_alert"
+  "webhook": "http://192.168.68.119:8123/api/webhook/teams_alert"
 }
